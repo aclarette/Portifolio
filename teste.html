@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projetos</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background-color: #9fd4ca;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    gap: 100px;
+  }
+
+  .balao {
+    width: 250px;
+    position: relative;
+    top: -300px; /* começa acima da tela */
+    opacity: 0;
+    transition: all 2.5s ease-out;
+  }
+
+  .balao.descer {
+    top: 0;
+    opacity: 1;
+  }
+
+  @keyframes flutuar {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+  }
+
+  .balao.flutuando {
+    animation: flutuar 4s ease-in-out infinite;
+  }
+
+  .botoes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  button {
+    border: none;
+    padding: 15px 60px;
+    border-radius: 40px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  .poemas { background-color: #f1a3b0; }
+  .contos { background-color: #f7b591; }
+  .outros { background-color: #f9f3a8; }
+
+</style>
+</head>
+<body>
+
+  <h1>Projetos</h1>
+
+  <div class="container">
+    <img src="assets/Balão.png" alt="Balão" class="balao" id="balao">
+    <div class="botoes">
+      <button class="poemas">Poemas</button>
+      <button class="contos">Contos</button>
+      <button class="outros">Outros</button>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      const balao = document.getElementById('balao');
+      balao.classList.add('descer');
+
+      // Espera o balão terminar de descer (2.5s) e depois inicia a flutuação
+      setTimeout(() => {
+        balao.classList.add('flutuando');
+      }, 2500);
+    });
+  </script>
+
+</body>
+</html>
